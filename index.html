@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VELCAM | Natural y Artesanal</title>
+  <meta name="description" content="VELCAM: productos naturales y artesanales para el cuidado personal consciente." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="#inicio" aria-label="Inicio Velcam">
+      <span class="wordmark-text">VELCAM</span>
+    </a>
+
+    <button class="menu" id="menuBtn" aria-label="Abrir menú">☰</button>
+
+    <nav class="nav" id="nav">
+      <a href="#productos">Productos</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#cuidado">Cuidado</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="hero-text">
+        <p class="tag">Productos naturales y artesanales</p>
+        <h1>Simple, elegante y directo.</h1>
+        <p>
+          VELCAM es una tienda de productos naturales y artesanales. Elegí el producto que te guste y escribinos directo por WhatsApp.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="#productos">Ver productos</a>
+          <a class="btn secondary" href="https://wa.me/595982252410?text=Hola%20Velcam,%20quiero%20hacer%20una%20consulta" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="hero-mark" aria-hidden="true">VELCAM</div>
+    </section>
+
+    <section class="section" id="productos">
+      <div class="section-title">
+        <span>Catálogo</span>
+        <h2>Nuestros productos</h2>
+        <p>Tocá el producto que te interesa y te llevamos directo a WhatsApp.</p>
+      </div>
+
+      <div class="filters">
+        <input id="searchInput" type="search" placeholder="Buscar producto..." aria-label="Buscar producto" />
+        <select id="categoryFilter" aria-label="Filtrar por categoría">
+          <option value="">Todas las categorías</option>
+        </select>
+      </div>
+
+      <div class="products" id="productsGrid"></div>
+
+      <div class="empty" id="emptyState">
+        <h3>Pronto vamos a agregar productos</h3>
+        <p>El catálogo se va a completar desde el panel privado de administración.</p>
+        <a class="btn primary" href="https://wa.me/595982252410?text=Hola%20Velcam,%20quiero%20consultar%20por%20sus%20productos" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+      </div>
+    </section>
+
+    <section class="section about" id="nosotros">
+      <div>
+        <span>VELCAM</span>
+        <h2>Una marca sencilla y profesional.</h2>
+      </div>
+      <p>
+        Creamos una experiencia de compra limpia, cálida y fácil de usar. Todo el diseño está pensado en beige y negro para transmitir elegancia y confianza.
+      </p>
+    </section>
+
+    <section class="section care" id="cuidado">
+      <div>
+        <span>Cáncer de mama</span>
+        <h2>El autocuidado también es conciencia.</h2>
+        <p>
+          VELCAM acompaña la concientización sobre el cáncer de mama desde una mirada de cuidado personal. Nuestros productos no reemplazan controles médicos, diagnóstico ni tratamiento. Ante cualquier duda, consultá con un profesional de salud.
+        </p>
+      </div>
+    </section>
+
+    <section class="section contact" id="contacto">
+      <h2>¿Querés hacer una consulta?</h2>
+      <p>Escribinos y te respondemos por WhatsApp.</p>
+      <a class="btn primary" href="https://wa.me/595982252410?text=Hola%20Velcam,%20quiero%20hacer%20una%20consulta" target="_blank" rel="noopener">Ir a WhatsApp</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> VELCAM</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
