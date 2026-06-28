@@ -1,0 +1,35 @@
+let adminPassword = sessionStorage.getItem("velcam_admin_password") || "";
+let products = [];
+const loginBox = document.getElementById("loginBox");
+const adminPanel = document.getElementById("adminPanel");
+const loginForm = document.getElementById("loginForm");
+const passwordInput = document.getElementById("passwordInput");
+const logoutBtn = document.getElementById("logoutBtn");
+const productForm = document.getElementById("productForm");
+const editingId = document.getElementById("editingId");
+const productName = document.getElementById("productName");
+const productCategory = document.getElementById("productCategory");
+const productPrice = document.getElementById("productPrice");
+const productStatus = document.getElementById("productStatus");
+const productDescription = document.getElementById("productDescription");
+const productImage = document.getElementById("productImage");
+const productImageUrl = document.getElementById("productImageUrl");
+const saveProductBtn = document.getElementById("saveProductBtn");
+const cancelEditBtn = document.getElementById("cancelEditBtn");
+const clearProductsBtn = document.getElementById("clearProductsBtn");
+const adminProducts = document.getElementById("adminProducts");
+function headers(){return {"x-admin-password": adminPassword};}
+async function api(url, options = {}){const response = await fetch(url, options);const data = await response.json().catch(() => ({}));if(!response.ok) throw new Error(data.error || "Ocurrió un error");return data;}
+async function checkLogin(){if(!adminPassword){loginBox.classList.remove("hidden");adminPanel.classList.add("hidden");return;}try{await loadProducts();loginBox.classList.add("hidden");adminPanel.classList.remove("hidden");}catch(error){sessionStorage.removeItem("velcam_admin_password");adminPassword = "";loginBox.classList.remove("hidden");adminPanel.classList.add("hidden");}}
+loginForm.addEventListener("submit", async (event) => {event.preventDefault();try{await api("/api/admin/login", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:passwordInput.value})});adminPassword = passwordInput.value;sessionStorage.setItem("velcam_admin_password", adminPassword);passwordInput.value = "";await checkLogin();}catch(error){alert(error.message);}});
+logoutBtn.addEventListener("click", () => {sessionStorage.removeItem("velcam_admin_password");adminPassword = "";checkLogin();});
+async function loadProducts(){products = await api("/api/admin/products", {headers: headers()});renderAdminProducts();}
+function resetForm(){productForm.reset();editingId.value = "";saveProductBtn.textContent = "Guardar producto";}
+function productThumb(product){if(product.image){return `<img src="${product.image}" alt="${product.name}">`;}return `<div class="admin-thumb-placeholder">VELCAM</div>`;}
+function renderAdminProducts(){if(!products.length){adminProducts.innerHTML = `<div class="empty"><h3>Sin productos</h3><p>Agregá tu primer producto desde el formulario.</p></div>`;return;}adminProducts.innerHTML = products.map(product => `<div class="admin-product">${productThumb(product)}<div><h3>${product.name}</h3><p>${product.category || "Sin categoría"} · ${product.price || "Consultar"} · ${product.status || "Disponible"}</p><div class="mini-actions"><button type="button" onclick="editProduct('${product.id}')">Editar</button><button type="button" class="delete" onclick="deleteProduct('${product.id}')">Borrar</button></div></div></div>`).join("");}
+window.editProduct = function(id){const product = products.find(item => item.id === id);if(!product) return;editingId.value = product.id;productName.value = product.name || "";productCategory.value = product.category || "";productPrice.value = product.price || "";productStatus.value = product.status || "Disponible";productDescription.value = product.description || "";productImageUrl.value = product.image && product.image.startsWith("http") ? product.image : "";saveProductBtn.textContent = "Guardar cambios";productForm.scrollIntoView({behavior:"smooth", block:"start"});};
+window.deleteProduct = async function(id){if(!confirm("¿Borrar este producto?")) return;try{await api(`/api/admin/products/${id}`, {method:"DELETE",headers:headers()});await loadProducts();}catch(error){alert(error.message);}};
+productForm.addEventListener("submit", async (event) => {event.preventDefault();const formData = new FormData();formData.append("name", productName.value.trim());formData.append("category", productCategory.value.trim());formData.append("price", productPrice.value.trim());formData.append("status", productStatus.value);formData.append("description", productDescription.value.trim());formData.append("imageUrl", productImageUrl.value.trim());if(productImage.files[0]) formData.append("image", productImage.files[0]);const id = editingId.value;try{saveProductBtn.textContent = "Guardando...";await api(id ? `/api/admin/products/${id}` : "/api/admin/products", {method:id ? "PUT" : "POST",headers:headers(),body:formData});resetForm();await loadProducts();alert("Producto guardado y visible para todos");}catch(error){alert(error.message);}finally{saveProductBtn.textContent = editingId.value ? "Guardar cambios" : "Guardar producto";}});
+cancelEditBtn.addEventListener("click", resetForm);
+clearProductsBtn.addEventListener("click", async () => {if(!confirm("¿Borrar todos los productos cargados?")) return;try{await api("/api/admin/products", {method:"DELETE",headers:headers()});resetForm();await loadProducts();}catch(error){alert(error.message);}});
+checkLogin();

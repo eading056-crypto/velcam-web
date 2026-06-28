@@ -1,0 +1,18 @@
+{
+  "name": "velcam-web-online",
+  "version": "1.0.0",
+  "description": "VELCAM web con admin y productos online",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "latest",
+    "express": "latest",
+    "multer": "latest"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
